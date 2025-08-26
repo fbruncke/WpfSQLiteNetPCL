@@ -1,0 +1,49 @@
+﻿<Window x:Class="WpfSQLiteNetPCL.View.VehicleView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfSQLiteNetPCL.View"
+        mc:Ignorable="d"
+        Title="VehicleView" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"></ColumnDefinition>
+            <ColumnDefinition Width="7*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>            
+            <RowDefinition Height="2*"></RowDefinition>
+            <RowDefinition Height="2*"></RowDefinition>
+            <RowDefinition Height="2*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
+            <StackPanel  Orientation="Horizontal" Margin="5">
+                <Label Content="ID" Height="50" Width="200"/>
+                <Label Content="Brand" Height="50" Width="200"/>
+                <Label Content="Model" Height="50" Width="200"/>
+            </StackPanel>
+            <StackPanel  Orientation="Horizontal" Margin="5">
+                <TextBox Text="{Binding CarCtx.ID}" Height="50" Width="200"/>
+                <TextBox Text="{Binding CarCtx.Brand}" Height="50" Width="200"/>
+                <TextBox Text="{Binding CarCtx.Model}" Height="50" Width="200"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Button x:Name="btnAddCar" Margin="2" Grid.Column="0" Grid.Row="1" Height="50" Content="Add Car" 
+           Command="{Binding AddCarCmd}" ></Button>
+       
+
+        <ListView Grid.Row="1" Grid.Column="2" Grid.RowSpan="2"
+            ItemsSource="{Binding Cars}" Background="DeepPink">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="{Binding ID}"></Label>
+                        <Label Content="{Binding Brand}"></Label>
+                        <Label Content="{Binding Model}"></Label>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
